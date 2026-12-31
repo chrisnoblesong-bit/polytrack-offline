@@ -2,9 +2,10 @@
  * install: 앱 셸(단일 HTML) + manifest + 아이콘 3종을 전부 precache
  * fetch: cache-first (오프라인에서도 즉시 로드), 내비게이션은 index.html 폴백
  * activate: 구버전 캐시 정리 + 즉시 클레임
+ * rev 2026-12-31 (v2): 온라인 랭킹(v2) — /api/* 요청은 캐시하지 않고 Network-Only로 항상 최신 데이터
  * rev 2026-12-31 (v1): 최초 릴리스 — 로우폴리 3D 타임어택, 고스트, 에디터, 리버리 차고
  */
-const CACHE_NAME = 'polytrack-offline-v1';
+const CACHE_NAME = 'polytrack-offline-v2';
 const PRECACHE = [
   '/',
   '/index.html',
@@ -39,6 +40,8 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+  // 온라인 랭킹 API는 절대 캐시하지 않음 — Network-Only (항상 최신 랭킹)
+  if (url.pathname === '/api' || url.pathname.startsWith('/api/')) return;
 
   event.respondWith(
     caches.open(CACHE_NAME).then((cache) =>
