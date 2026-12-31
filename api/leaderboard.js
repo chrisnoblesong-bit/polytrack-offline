@@ -35,14 +35,19 @@ const fail = (res, status, error, message, extra = {}) => send(res, status, { ok
 const sha256 = (s) => crypto.createHash('sha256').update(String(s)).digest('hex');
 
 async function readJsonBody(req) {
-  if (req.body !== undefined && req.body !== null) {
-    if (typeof req.body === 'string') {
-      if (req.body.length > MAX_BODY_BYTES) return { tooLarge: true };
-      try { return { body: JSON.parse(req.body) }; } catch (e) { return { invalid: true }; }
+  try {
+    if (req.body !== undefined && req.body !== null) {
+      if (typeof req.body === 'string') {
+        if (req.body.length > MAX_BODY_BYTES) return { tooLarge: true };
+        try { return { body: JSON.parse(req.body) }; } catch (e) { return { invalid: true }; }
+      }
+      if (typeof req.body === 'object' && !Buffer.isBuffer(req.body)) {
+        return { body: req.body };
+      }
     }
-    if (typeof req.body === 'object' && !Buffer.isBuffer(req.body)) {
-      return { body: req.body };
-    }
+  } catch (e) {
+    // Vercel 이 잘못된 JSON 본문을 지연 파싱하다 던진 경우 → 400 처리
+    return { invalid: true };
   }
   // 스트림에서 직접 읽기 (혹시 파서가 없는 경우)
   return await new Promise((resolve) => {
