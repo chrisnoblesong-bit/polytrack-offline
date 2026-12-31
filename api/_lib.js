@@ -1,9 +1,18 @@
 // 폴리 러시 온라인 랭킹 — 공용 검증/랭킹 로직 (외부 의존성 없음, 단위 테스트 가능)
+// v3: 대형 맵(블록 12m·도로 폭 7.2m) 오토파일럿 완주 시간 기준으로 재산정
+//   월라이드 공격 라인(전속 진입) / 안전 라인(뱅크 감속 진입) 실측:
+//     summer-1    19.82s / 21.54s  → 금 20.5(공격 라인) · 은 22.5(안전 라인) · 동 25.5
+//     sunset-oval  7.62s /  7.62s  → 금 9.0 · 은 10.5 · 동 12.5
+//     jump-highway 15.48s / 15.48s → 금 17.5 · 은 20.5 · 동 25.0
+//     grand-prix  18.86s / 21.60s  → 금 20.5 · 은 22.5 · 동 26.0
+//     loop-arena  20.26s / 22.28s  → 금 22.0 · 은 23.5 · 동 27.0
+//   minMs = 비현실적 기록(0초 등) 차단용 하한 ≈ 오토파일럿 × 0.64 (정상 신기록은 절대 거절되지 않는 보수적 값)
 export const TRACKS = {
-  'sunset-oval': { name: '썬셋 오벌', minMs: 4000, maxMs: 1800000, medals: { gold: 6500, silver: 7500, bronze: 9000 } },
-  'jump-highway': { name: '점프 하이웨이', minMs: 7000, maxMs: 1800000, medals: { gold: 13500, silver: 16000, bronze: 19000 } },
-  'grand-prix': { name: '그랑프리 서킷', minMs: 9000, maxMs: 1800000, medals: { gold: 17000, silver: 20500, bronze: 24000 } },
-  'loop-arena': { name: '루프 아레나', minMs: 10000, maxMs: 1800000, medals: { gold: 18500, silver: 22000, bronze: 26000 } },
+  'summer-1': { name: '썸머 스피드웨이', minMs: 12000, maxMs: 1800000, medals: { gold: 20500, silver: 22500, bronze: 25500 } },
+  'sunset-oval': { name: '썬셋 오벌', minMs: 4500, maxMs: 1800000, medals: { gold: 9000, silver: 10500, bronze: 12500 } },
+  'jump-highway': { name: '점프 하이웨이', minMs: 9500, maxMs: 1800000, medals: { gold: 17500, silver: 20500, bronze: 25000 } },
+  'grand-prix': { name: '그랑프리 서킷', minMs: 12000, maxMs: 1800000, medals: { gold: 20500, silver: 22500, bronze: 26000 } },
+  'loop-arena': { name: '루프 아레나', minMs: 13000, maxMs: 1800000, medals: { gold: 22000, silver: 23500, bronze: 27000 } },
 };
 export const ONLINE_TRACK_IDS = Object.keys(TRACKS);
 export const PATTERNS = ['none', 'center', 'twin', 'side'];
