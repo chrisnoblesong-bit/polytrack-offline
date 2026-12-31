@@ -1,0 +1,38 @@
+{
+  "id": "/",
+  "name": "폴리 러시 — 로우폴리 3D 타임어택 레이싱",
+  "short_name": "폴리 러시",
+  "description": "블록 트랙을 질주하는 로우폴리 3D 타임어택 레이싱 — 고스트, 트랙 에디터, 리버리 차고까지 완전 오프라인",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#3d358f",
+  "theme_color": "#3d358f",
+  "categories": [
+    "games",
+    "entertainment"
+  ],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
